@@ -1,0 +1,10 @@
+# Static frontend; Supabase Auth, database, storage and Edge Function run separately.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  VITE_DEMO = "true"
+  VITE_HOSTED_SUPABASE = "true"
+  VITE_HIREFLOW_JAVA_API = "false"

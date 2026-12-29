@@ -1,0 +1,30 @@
+import React,{useEffect,useState} from 'react';
+import {ShieldCheck,FileImage,CheckCircle2,X,RefreshCw,LockKeyhole,AlertCircle} from 'lucide-react';
+import {api} from './data';
+import {safeWebsite} from './profile-details';
+function LinkValue({url}){const value=safeWebsite(url);return value?<a href={value} target="_blank" rel="noopener noreferrer">{url}</a>:<span>{url||'Not provided'}</span>}
+export default function VerificationAdmin({data,refresh,notify}){
+ const [queue,setQueue]=useState([]),[selected,setSelected]=useState(null),[proof,setProof]=useState(''),[loading,setLoading]=useState(true),[error,setError]=useState(''),[reason,setReason]=useState(''),[confirmed,setConfirmed]=useState(false),[busy,setBusy]=useState(false);
+ const reload=async()=>{setLoading(true);setError('');try{const rows=await api.verificationQueue();setQueue(rows);setSelected(s=>rows.find(v=>v.request_id===s?.request_id)||null);}catch(e){setError(e.message);}finally{setLoading(false);}};
+ useEffect(()=>{if(data.verificationAdmin)reload();},[data.verificationAdmin]);
+ useEffect(()=>{let active=true,url='';setProof('');setReason('');setConfirmed(false);setError('');if(selected){api.proof(selected).then(blob=>{if(!active)return;if(blob.type!=='image/jpeg'&&blob.type!=='application/octet-stream')throw Error('Unsupported employee ID image.');url=URL.createObjectURL(blob);setProof(url);}).catch(e=>{if(active)setError('Could not preview this proof: '+e.message)});}return()=>{active=false;if(url)URL.revokeObjectURL(url);};},[selected?.request_id]);
+ if(!data.verificationAdmin)return <section className="card panel"><h2>Restricted area</h2><p>Only authorized HireFlow verification administrators can access this page.</p></section>;
+ const decide=async(decision)=>{
+  if(!selected||busy||(decision==='Verified'&&(!proof||!confirmed))||(decision==='Rejected'&&reason.trim().length<5))return;
+  if(!window.confirm(decision==='Verified'?'Approve this company verification and, for a pending recruiter account, grant recruiter access after independently checking the employer?':'Reject this request with the supplied reason?'))return;
+  setBusy(true);setError('');
+  try{await api.reviewVerification(selected,decision,reason.trim());setSelected(null);await reload();await refresh();notify(decision==='Verified'?'Verification approved.':'Verification rejected.');}
+  catch(e){await reload();setError(e.message);}finally{setBusy(false);}
+ };
+ return <><div className="page-heading"><div><h1>Recruiter verification</h1><p>Review pending employer verification requests. Do not use this tool for hiring decisions.</p></div><button className="button secondary" onClick={reload} disabled={loading}><RefreshCw size={17}/> Refresh</button></div>
+ <div className="match-private"><LockKeyhole size={20}/><div><b>Restricted review workspace</b><p>Only review redacted company-issued badges. Do not request government documents or copy their contents. Verify affiliation independently before approving; a badge upload alone proves nothing.</p></div></div>
+ <div className="verification-grid">
+ <section className="card panel"><div className="card-heading"><div><h2>Pending requests</h2><p>{queue.length} in this review queue (up to 100)</p></div><ShieldCheck size={23}/></div>
+ {loading?<p role="status">Loading requests…</p>:queue.length?queue.map(v=><button key={v.request_id} className={'verification-row '+(selected?.request_id===v.request_id?'selected':'')} onClick={()=>setSelected(v)}><div><b>{v.full_name}</b><small>{v.designation} · {v.company}</small><small>{new Date(v.submitted_at).toLocaleString()}</small></div><span className="v6-status pending">Pending</span></button>):<div className="v6-match-empty"><span><CheckCircle2 size={29}/></span><h3>No pending requests</h3><p>New recruiter verification requests appear here.</p></div>}</section>
+ <section className="card panel"><h2>Review details</h2>{selected?<><div className="verification-details"><div><small>Full name</small><b>{selected.full_name}</b></div><div><small>Company</small><b>{selected.company}</b></div><div><small>Designation</small><b>{selected.designation}</b></div><div><small>Optional company email (unconfirmed)</small><b>{selected.company_email||'Not provided'}</b></div><div><small>Company website</small><LinkValue url={selected.company_website}/></div><div><small>LinkedIn profile</small><LinkValue url={selected.linkedin_url}/></div><div className="verification-about"><small>About the company</small><p>{selected.company_about}</p></div></div>
+ <h3><FileImage size={18}/> Employee ID preview</h3>{proof?<div className="verification-proof"><img src={proof} alt="Submitted redacted company employee ID" onError={()=>{setProof('');setError('Proof could not be displayed. Request an updated document.');}}/></div>:<p className="muted">{error?'Proof unavailable':'Loading private proof…'}</p>}
+ {selected.recruiter_id===data.user.id?<p className="application-form-error">You cannot review your own verification request.</p>:<><label className="v6-check"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/><span>I have reviewed the redacted company proof and independently checked the company affiliation.</span></label><label className="field"><span>Review reason (required for rejection)</span><textarea rows={3} maxLength={1000} value={reason} onChange={e=>setReason(e.target.value)} placeholder="Do not include private ID numbers or unnecessary personal details."/></label><div className="verification-actions"><button className="button secondary" disabled={busy||reason.trim().length<5} onClick={()=>decide('Rejected')}><X size={17}/> Reject request</button><button className="button primary" disabled={busy||!proof||!confirmed} onClick={()=>decide('Verified')}><CheckCircle2 size={17}/> Approve verification</button></div></>}
+ </>:<div className="v6-match-empty"><span><FileImage size={30}/></span><h3>Select a request</h3><p>Review the submitted company details and proof.</p></div>}
+ {error&&<p role="alert" className="application-form-error">{error}</p>}</section>
+ </div></>;
+}

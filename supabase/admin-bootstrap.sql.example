@@ -1,0 +1,10 @@
+-- EXAMPLE ONLY. After explicit approval, the project owner may run this in the
+-- Supabase SQL Editor with the confirmed UUID of a separate trusted reviewer.
+-- This grants access to pending company ID verification requests, not a
+-- general administrator role. Do not use the same account to self-review.
+-- Replace the placeholder before running. Do not put any password here.
+insert into hf_private.hf_verification_admins(user_id)
+values ('REPLACE_WITH_CONFIRMED_REVIEWER_UUID'::uuid)
+on conflict (user_id) do nothing;
+-- To revoke this reviewer later (separate owner authorization):
+-- delete from hf_private.hf_verification_admins where user_id = 'REPLACE_WITH_CONFIRMED_REVIEWER_UUID'::uuid;

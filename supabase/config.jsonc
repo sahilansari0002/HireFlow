@@ -1,0 +1,42 @@
+{
+  // Deliberately declare only the settings HireFlow manages. Review config diff
+  // before any push to the hosted project; do not overwrite unrelated settings.
+  "project_id": "hireflow-sahil-ali",
+  "auth": {
+    "site_url": "https://hireflow-sahil-ali.compassionatehorn32.chatgpt.site",
+    "additional_redirect_urls": [
+      "https://hireflow-sahil-ali.compassionatehorn32.chatgpt.site",
+      "http://localhost:5173",
+      "http://127.0.0.1:5173",
+      "http://localhost:8080"
+    ],
+    "enable_anonymous_sign_ins": false,
+    "minimum_password_length": 8,
+    "email": {
+      "enabled": true,
+      "enable_confirmations": true
+    }
+  },
+  "functions": {
+    "hireflow-job-discovery": { "verify_jwt": false }
+  },
+  "storage": {
+    "buckets": {
+      "hireflow-resumes": {
+        "public": false,
+        "file_size_limit": "5MiB",
+        "allowed_mime_types": ["application/pdf"]
+      },
+      "hireflow-avatars": {
+        "public": false,
+        "file_size_limit": "2MiB",
+        "allowed_mime_types": ["image/jpeg"]
+      },
+      "hireflow-verification": {
+        "public": false,
+        "file_size_limit": "5MiB",
+        "allowed_mime_types": ["image/jpeg"]
+      }
+    }
+  }
+}

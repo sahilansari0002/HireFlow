@@ -1,0 +1,17 @@
+node_modules/
+dist/
+backend/target/
+.env
+*.log
+*.mv.db
+*.trace.db
+
+.env.*.local
+backend/data/
+
+.env.local
+.env.*
+!.env.example
+backend/.env*
+
+public/pdfjs/

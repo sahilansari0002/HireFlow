@@ -1,0 +1,14 @@
+# Spring Boot API mode using a private schema in your Supabase Postgres project.
+# Supply JDBC credentials through environment variables, not Git or frontend env.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  flyway:
+    enabled: true
+    default-schema: hireflow_java
+    schemas: hireflow_java
+    create-schemas: true
+app:
+  demo: ${DEMO_DATA:false}

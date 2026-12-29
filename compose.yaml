@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: hireflow
+      POSTGRES_USER: hireflow
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-hireflow-local-only}
+    volumes:
+      - hireflow_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U hireflow -d hireflow"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+  app:
+    build: .
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/hireflow
+      DB_USER: hireflow
+      DB_PASSWORD: ${DB_PASSWORD:-hireflow-local-only}
+      DEMO_DATA: "true"
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  hireflow_data:
