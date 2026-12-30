@@ -1,3 +1,39 @@
+<a href="https://github.com/sahilansari0002/HireFlow"><img src="docs/readme-hero.svg" width="100%" alt="HireFlow — A recruitment management platform — review applications and schedule interviews."></a>
+
+<p align="center">
+  <a href="https://hireflow-sahil-ali.compassionatehorn32.chatgpt.site"><strong>Open live site ↗</strong></a>
+</p>
+
+<p align="center">
+  <a href="#about">About</a> &nbsp; ✦ &nbsp;
+  <a href="#inside">Inside the project</a> &nbsp; ✦ &nbsp;
+  <a href="#setup">Local setup</a> &nbsp; ✦ &nbsp;
+  <a href="https://www.linkedin.com/in/sahilansari0002/">LinkedIn ↗</a>
+</p>
+
+<a name="about"></a>
+
+## 01. About
+
+**HireFlow** — A recruitment management platform — review applications and schedule interviews.
+
+Built and maintained by [Sahil Ali](https://github.com/sahilansari0002), Full Stack Java Developer (Java · Spring Boot · React.js · PostgreSQL), open to work in India, the UAE and remote.
+
+<a name="inside"></a>
+
+## 02. Inside the project
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Vite-0b100e?style=for-the-badge&logoColor=c6f24e" alt="Vite"> <img src="https://img.shields.io/badge/React-0b100e?style=for-the-badge&logoColor=c6f24e" alt="React"> <img src="https://img.shields.io/badge/JavaScript-0b100e?style=for-the-badge&logoColor=c6f24e" alt="JavaScript"> <img src="https://img.shields.io/badge/Supabase-0b100e?style=for-the-badge&logoColor=c6f24e" alt="Supabase">
+</p>
+
+- **Repository:** [HireFlow](https://github.com/sahilansari0002/HireFlow)
+- **Tech stack:** Vite, React, JavaScript, Supabase
+- **Live site:** [https://hireflow-sahil-ali.compassionatehorn32.chatgpt.site](https://hireflow-sahil-ali.compassionatehorn32.chatgpt.site)
+
+<details>
+<summary><strong>Original project notes</strong></summary>
+
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:2563eb,100:06b6d4&height=220&section=header&text=HireFlow&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Recruitment%20Management%20Platform&descAlignY=58&descSize=20" alt="HireFlow" />
@@ -118,3 +154,25 @@ mvn spring-boot:run
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:2563eb,100:06b6d4&height=120&section=footer" alt="Footer" />
 
 </div>
+
+</details>
+
+<a name="setup"></a>
+
+## 03. Run locally
+
+```sh
+git clone https://github.com/sahilansari0002/HireFlow.git
+cd HireFlow
+npm install
+npm run dev
+```
+
+
+<a href="https://www.linkedin.com/in/sahilansari0002/"><img src="docs/readme-connect.svg" width="100%" alt="Let's connect on LinkedIn"></a>
+
+<p align="center">
+  <a href="https://github.com/sahilansari0002">Sahil Ali on GitHub</a> &nbsp; ✦ &nbsp;
+  <a href="https://sahilportfolios.netlify.app/">Portfolio</a> &nbsp; ✦ &nbsp;
+  <a href="#about">Back to top ↑</a>
+</p>
