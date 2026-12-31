@@ -1,35 +1,28 @@
-<a href="https://github.com/sahilansari0002/HireFlow"><img src="docs/readme-hero.svg" width="100%" alt="HireFlow — A recruitment management platform — review applications and schedule interviews."></a>
+<a name="overview"></a>
+<img src="docs/readme-hero.svg" width="100%" alt="HireFlow · Recruitment platform · Spring Boot · React · PostgreSQL">
 
-<p align="center">
-  <a href="https://hireflow-sahil-ali.compassionatehorn32.chatgpt.site"><strong>Open live site ↗</strong></a>
-</p>
+<p align="center"><a href="https://hireflow-sahil-ali.compassionatehorn32.chatgpt.site"><strong>Live demo ↗</strong></a> &nbsp; ✦ &nbsp; <a href="https://sahil-ali-java-portfolio.compassionatehorn32.chatgpt.site"><strong>Portfolio ↗</strong></a> &nbsp; ✦ &nbsp; <a href="https://www.linkedin.com/in/sahilansari0002/"><strong>LinkedIn ↗</strong></a></p>
 
-<p align="center">
-  <a href="#about">About</a> &nbsp; ✦ &nbsp;
-  <a href="#inside">Inside the project</a> &nbsp; ✦ &nbsp;
-  <a href="#setup">Local setup</a> &nbsp; ✦ &nbsp;
-  <a href="https://www.linkedin.com/in/sahilansari0002/">LinkedIn ↗</a>
-</p>
+**HireFlow** · Candidates can save roles and apply, while recruiters review applications, change stages and schedule interviews. The API controller connects these actions to the recruitment service.
 
-<a name="about"></a>
+| Explore | What to look for |
+| :--- | :--- |
+| [`ApiController.java`](backend/src/main/java/com/hireflow/ApiController.java) | Follow requests from job listings through interviews. |
+| [`RecruitmentService.java`](backend/src/main/java/com/hireflow/RecruitmentService.java) | Inspect the hiring logic. |
+| [`application-details.test.mjs`](tests/application-details.test.mjs) | Read the application detail tests. |
 
-## 01. About
+## Run locally
 
-**HireFlow** — A recruitment management platform — review applications and schedule interviews.
+For the React frontend, use Node.js and npm. Run the test suite with `npm test`.
 
-Built and maintained by [Sahil Ali](https://github.com/sahilansari0002), Full Stack Java Developer (Java · Spring Boot · React.js · PostgreSQL), open to work in India, the UAE and remote.
+```sh
+git clone https://github.com/sahilansari0002/HireFlow.git
+cd HireFlow
+npm ci
+npm run dev
+```
 
-<a name="inside"></a>
-
-## 02. Inside the project
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Vite-0b100e?style=for-the-badge&logoColor=c6f24e" alt="Vite"> <img src="https://img.shields.io/badge/React-0b100e?style=for-the-badge&logoColor=c6f24e" alt="React"> <img src="https://img.shields.io/badge/JavaScript-0b100e?style=for-the-badge&logoColor=c6f24e" alt="JavaScript"> <img src="https://img.shields.io/badge/Supabase-0b100e?style=for-the-badge&logoColor=c6f24e" alt="Supabase">
-</p>
-
-- **Repository:** [HireFlow](https://github.com/sahilansari0002/HireFlow)
-- **Tech stack:** Vite, React, JavaScript, Supabase
-- **Live site:** [https://hireflow-sahil-ali.compassionatehorn32.chatgpt.site](https://hireflow-sahil-ali.compassionatehorn32.chatgpt.site)
+For the Spring Boot and PostgreSQL services, set `DB_PASSWORD` locally and run `docker compose up --build` from the repository root. The [Compose file](compose.yaml) maps the app to port 8080. See [Supabase setup](supabase/README.md) for that deployment option.
 
 <details>
 <summary><strong>Original project notes</strong></summary>
@@ -157,22 +150,4 @@ mvn spring-boot:run
 
 </details>
 
-<a name="setup"></a>
-
-## 03. Run locally
-
-```sh
-git clone https://github.com/sahilansari0002/HireFlow.git
-cd HireFlow
-npm install
-npm run dev
-```
-
-
-<a href="https://www.linkedin.com/in/sahilansari0002/"><img src="docs/readme-connect.svg" width="100%" alt="Let's connect on LinkedIn"></a>
-
-<p align="center">
-  <a href="https://github.com/sahilansari0002">Sahil Ali on GitHub</a> &nbsp; ✦ &nbsp;
-  <a href="https://sahilportfolios.netlify.app/">Portfolio</a> &nbsp; ✦ &nbsp;
-  <a href="#about">Back to top ↑</a>
-</p>
+<a href="https://www.linkedin.com/in/sahilansari0002/"><img src="docs/readme-connect.svg" width="100%" alt="Connect with Sahil Ali on LinkedIn"></a>
