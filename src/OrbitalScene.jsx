@@ -5,9 +5,11 @@ import React,{useEffect,useRef} from 'react';
 export default function OrbitalScene(){
  const mount=useRef(null);
  useEffect(()=>{
-  const el=mount.current;if(!el||window.matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)').matches)return;
+  const el=mount.current;if(!el||navigator.connection?.saveData||window.matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)').matches)return;
   let cancelled=false,dispose;
-  import('three').then(THREE=>{
+  // Keep the visible CSS atmosphere while deferring the non-essential WebGL bundle.
+  // No scheduling or rendering competes with the initial interactive UI.
+  const loadScene=()=>{if(cancelled)return;import('three').then(THREE=>{
    if(cancelled)return;
    let renderer;
    try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});}catch{return;}
@@ -43,14 +45,17 @@ export default function OrbitalScene(){
    function resize(){width=el.clientWidth;height=el.clientHeight;if(!width||!height)return;renderer.setSize(width,height,false);camera.aspect=width/height;camera.position.z=width<760?21:17;sculpture.position.set(width<760?0:4.6,width<760?-2.4:.60,-.7);camera.updateProjectionMatrix();renderer.render(scene,camera);}
    function pointer(e){if(reduced.matches)return;mx=(e.clientX/window.innerWidth-.5)*.4;my=(e.clientY/window.innerHeight-.5)*.25;}
    const observer=new ResizeObserver(resize);observer.observe(el);resize();
-   const intersection=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;});intersection.observe(el);
+   const intersection=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncLoop();});intersection.observe(el);
    window.addEventListener('pointermove',pointer,{passive:true});
    const start=performance.now();
-   function render(now){if(cancelled)return;frame=requestAnimationFrame(render);if(!visible||document.hidden||reduced.matches||!width||!height)return;const t=(now-start)*.001;knot.rotation.y=.25+t*.13;knot.rotation.x=.34+Math.sin(t*.28)*.16;knot.rotation.z=-.5+Math.sin(t*.19)*.13;sculpture.rotation.x+=(my-sculpture.rotation.x)*.035;sculpture.rotation.y+=(mx-sculpture.rotation.y)*.035;for(let i=0;i<rings.length;i++)rings[i].rotation.z=t*.06*(i%2?-1:1)+i*.6;for(let i=0;i<bubbles.length;i++)bubbles[i].position.z=Math.sin(t*.6+i)*.8;stars.rotation.y=t*.006;renderer.render(scene,camera);}
-   frame=requestAnimationFrame(render);
-   dispose=()=>{cancelAnimationFrame(frame);observer.disconnect();intersection.disconnect();window.removeEventListener('pointermove',pointer);scene.traverse(obj=>{if(obj.geometry)obj.geometry.dispose();if(obj.material)obj.material.dispose();});renderer.dispose();renderer.domElement.remove();};
-  }).catch(()=>{});
-  return()=>{cancelled=true;dispose?.();};
+   function render(now){frame=0;if(cancelled||!visible||document.hidden||reduced.matches)return;frame=requestAnimationFrame(render);if(!width||!height)return;const t=(now-start)*.001;knot.rotation.y=.25+t*.13;knot.rotation.x=.34+Math.sin(t*.28)*.16;knot.rotation.z=-.5+Math.sin(t*.19)*.13;sculpture.rotation.x+=(my-sculpture.rotation.x)*.035;sculpture.rotation.y+=(mx-sculpture.rotation.y)*.035;for(let i=0;i<rings.length;i++)rings[i].rotation.z=t*.06*(i%2?-1:1)+i*.6;for(let i=0;i<bubbles.length;i++)bubbles[i].position.z=Math.sin(t*.6+i)*.8;stars.rotation.y=t*.006;renderer.render(scene,camera);}
+   function syncLoop(){if(cancelled||!visible||document.hidden||reduced.matches){if(frame)cancelAnimationFrame(frame);frame=0;}else if(!frame)frame=requestAnimationFrame(render);}
+   document.addEventListener('visibilitychange',syncLoop);reduced.addEventListener?.('change',syncLoop);syncLoop();
+   dispose=()=>{if(frame)cancelAnimationFrame(frame);observer.disconnect();intersection.disconnect();document.removeEventListener('visibilitychange',syncLoop);reduced.removeEventListener?.('change',syncLoop);window.removeEventListener('pointermove',pointer);scene.traverse(obj=>{if(obj.geometry)obj.geometry.dispose();if(obj.material)obj.material.dispose();});renderer.dispose();renderer.domElement.remove();};
+  }).catch(()=>{});};
+  const hasIdle=typeof window.requestIdleCallback==='function';
+  const scheduled=hasIdle?window.requestIdleCallback(loadScene,{timeout:2500}):window.setTimeout(loadScene,850);
+  return()=>{cancelled=true;if(hasIdle)window.cancelIdleCallback(scheduled);else window.clearTimeout(scheduled);dispose?.();};
  },[]);
  return <div className="orbital-backdrop" aria-hidden="true"><div className="orbital-glow"/><div className="orbital-grid"/><div className="orbital-canvas" ref={mount}/></div>;
 }

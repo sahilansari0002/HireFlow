@@ -44,7 +44,7 @@ class SupabaseSecurityConfig {
     .csrf(csrf->csrf.disable())
     .sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
     .authorizeHttpRequests(a->a
-      .requestMatchers("/","/index.html","/assets/**","/favicon.ico","/error","/actuator/health").permitAll()
+      .requestMatchers("/","/index.html","/assets/**","/favicon.ico","/robots.txt","/sitemap.xml","/404.html","/seo-assets/**","/fresher-jobs.html","/remote-jobs.html","/java-developer-jobs.html","/resume-match.html","/recruitment-software.html","/error","/actuator/health").permitAll()
       .requestMatchers("/api/shared/**").authenticated().anyRequest().denyAll())
     .oauth2ResourceServer(o->o.jwt(Customizer.withDefaults()))
     .build();

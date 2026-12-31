@@ -4,6 +4,8 @@ COPY package*.json ./
 RUN npm ci
 COPY index.html vite.config.js ./
 COPY src ./src
+COPY scripts ./scripts
+COPY public ./public
 ENV VITE_DEMO=false
 RUN npm run build
 

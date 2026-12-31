@@ -33,7 +33,7 @@ class SecurityConfig {
  @Bean SecurityFilterChain filterChain(HttpSecurity http,SecurityContextRepository repository)throws Exception{
   return http.securityContext(c->c.securityContextRepository(repository))
    .authorizeHttpRequests(a->a
-    .requestMatchers("/","/index.html","/assets/**","/favicon.ico","/actuator/health","/error").permitAll()
+    .requestMatchers("/","/index.html","/assets/**","/favicon.ico","/robots.txt","/sitemap.xml","/404.html","/seo-assets/**","/fresher-jobs.html","/remote-jobs.html","/java-developer-jobs.html","/resume-match.html","/recruitment-software.html","/actuator/health","/error").permitAll()
     .requestMatchers(org.springframework.http.HttpMethod.GET,"/api/csrf","/api/jobs").permitAll()
     .requestMatchers(org.springframework.http.HttpMethod.POST,"/api/login","/api/register").permitAll()
     .anyRequest().authenticated())

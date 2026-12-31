@@ -11,6 +11,15 @@
 | [`RecruitmentService.java`](backend/src/main/java/com/hireflow/RecruitmentService.java) | Inspect the hiring logic. |
 | [`application-details.test.mjs`](tests/application-details.test.mjs) | Read the application detail tests. |
 
+## Latest release: V11 · SEO & search visibility
+
+- Five public career guides: [Fresher jobs](https://hireflow-sahil-ali.compassionatehorn32.chatgpt.site/fresher-jobs.html), [Remote jobs](https://hireflow-sahil-ali.compassionatehorn32.chatgpt.site/remote-jobs.html), [Java developer jobs](https://hireflow-sahil-ali.compassionatehorn32.chatgpt.site/java-developer-jobs.html), [Resume matching](https://hireflow-sahil-ali.compassionatehorn32.chatgpt.site/resume-match.html) and [Recruitment software](https://hireflow-sahil-ali.compassionatehorn32.chatgpt.site/recruitment-software.html).
+- Crawlable homepage HTML, unique metadata, canonical links, structured data, social previews, [sitemap.xml](https://hireflow-sahil-ali.compassionatehorn32.chatgpt.site/sitemap.xml) and robots.txt.
+- Google Search Console verification tag is present on the live homepage. Google ownership verification and indexing are separate steps.
+- The V10 external job catalogue targets 60 live listings across 11 domains, subject to provider availability. Resume matching and application tracking remain private.
+
+Run `npm run build` then `npm run preview` to preview the generated SEO pages locally. V11 does not require a Supabase migration or Edge Function deployment. See the [full development and deployment guide](docs/DEVELOPMENT.md) for architecture, setup, tests and release notes.
+
 ## Run locally
 
 For the React frontend, use Node.js and npm. Run the test suite with `npm test`.
